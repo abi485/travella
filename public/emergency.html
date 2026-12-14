@@ -1,0 +1,26 @@
+<h2>Emergency Services</h2>
+
+<p>Police: 100</p>
+<p>Ambulance: 108</p>
+<p>Fire: 101</p>
+
+<div id="map" style="height:400px"></div>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+<script>
+function initMap(){
+    const location = { lat: 11.0168, lng: 76.9558 };
+
+    const map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 13,
+        center: location
+    });
+
+    new google.maps.Marker({
+        position: location,
+        map: map,
+        title: "Nearby Police Station"
+    });
+}
+initMap();
+</script>

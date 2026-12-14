@@ -1,0 +1,25 @@
+<h2>Translator</h2>
+
+<textarea id="text"></textarea><br>
+<select id="lang">
+    <option value="hi">Hindi</option>
+    <option value="ta">Tamil</option>
+    <option value="fr">French</option>
+</select><br>
+<button onclick="translateText()">Translate</button>
+
+<p id="result"></p>
+
+<script>
+function translateText(){
+    fetch("http://localhost:3000/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            text: text.value,
+            target: lang.value
+        })
+    }).then(res => res.json())
+      .then(data => result.innerText = data.translatedText);
+}
+</script>

@@ -1,0 +1,24 @@
+<h2>Vehicle Booking</h2>
+
+<input id="name" placeholder="Name"><br>
+<select id="vehicle">
+    <option>Car</option>
+    <option>Bike</option>
+</select><br>
+<input type="date" id="date"><br>
+<button onclick="bookVehicle()">Book</button>
+
+<script>
+function bookVehicle(){
+    fetch("http://localhost:3000/book-vehicle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            name: name.value,
+            vehicle_type: vehicle.value,
+            booking_date: date.value
+        })
+    }).then(res => res.text())
+      .then(data => alert(data));
+}
+</script>

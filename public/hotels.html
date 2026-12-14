@@ -1,0 +1,23 @@
+<h2>Hotel Booking</h2>
+
+<input id="name" placeholder="Name"><br>
+<input id="email" placeholder="Email"><br>
+<input id="hotel" placeholder="Hotel Name"><br>
+<input type="date" id="date"><br>
+<button onclick="book()">Book</button>
+
+<script>
+function book(){
+    fetch("http://localhost:3000/book-hotel", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            name: name.value,
+            email: email.value,
+            hotel_name: hotel.value,
+            checkin_date: date.value
+        })
+    }).then(res => res.text())
+      .then(data => alert(data));
+}
+</script>
